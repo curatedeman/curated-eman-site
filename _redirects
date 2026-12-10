@@ -1,17 +1,29 @@
-https://curatedeman.netlify.app/*   https://curated-eman.com/:splat   301!
+# Redirect Netlify domain to primary domain
+https://curatedeman.netlify.app/* https://curated-eman.com/:splat 301!
 
-/index.html                /                           301!
-/*.html                    /:splat                     301!
+# Redirect old website pages to the new homepage
+/index.html                     /  301!
+/about                          /  301!
+/small-spaces                   /  301!
+/home-office-organization       /  301!
+/home-accents                   /  301!
+/home-cozy-lighting             /  301!
+/home-organization-ideas        /  301!
+/under-25-finds                 /  301!
+/home-easy-fixes                /  301!
+/outdoor-hosting-essentials     /  301!
 
-/effortless-style          /                           301
-/spring-outfit-ideas       /                           301
+# Redirect older legacy URLs
+/effortless-style               /  301!
+/spring-outfit-ideas            /  301!
+/under-25                       /  301!
+/wellness                       /  301!
+/cozy-lighting                  /  301!
+/spring-home-refresh            /  301!
+/spring-hosting-essentials      /  301!
+/graduation-hosting-essentials  /  301!
+/spring-beauty-finds            /  301!
+/seasonal-finds                 /  301!
 
-/under-25                  /under-25-finds             301
-/wellness                  /under-25-finds             301
-
-/cozy-lighting             /home-cozy-lighting         301
-/spring-home-refresh       /home-easy-fixes            301
-/spring-hosting-essentials /outdoor-hosting-essentials 301
-/graduation-hosting-essentials /outdoor-hosting-essentials 301
-/spring-beauty-finds       /under-25-finds             301
-/seasonal-finds            /                           301!
+# Redirect old HTML URLs directly to homepage
+/*.html                         /  301!
