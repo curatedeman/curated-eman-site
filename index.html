@@ -76,6 +76,17 @@
     margin: 0 0 18px;
   }
   </style>
+  <style>
+   .benable-collections{margin:32px 0 0;padding:28px 24px;background:#f7f5f2;text-align:center;color:#302e2b}
+   .benable-collections h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3vw,30px);font-weight:400;margin:0 0 8px}
+   .benable-collections p{font-size:14px;margin:0 0 20px}
+   .benable-collections-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+   .benable-collections-grid a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;background:#fff;border:1px solid #d7c9b8;color:#302e2b;text-decoration:none;font-size:14px;min-height:44px}
+   .benable-collections-grid a:hover,.benable-collections-grid a:focus-visible{background:#302e2b;color:#fff}
+   .benable-collections-grid a[hidden]{display:none!important}
+   .benable-collections .benable-collection-note{font-size:12px;color:#666;margin:16px 0 0}
+   @media(max-width:600px){.benable-collections{padding:24px 16px}.benable-collections-grid a{width:100%;max-width:360px}}
+  </style>
  </head>
  <body>
   <header class="site-header">
@@ -474,6 +485,17 @@
      <p hidden="" id="empty-finds">
       More finds coming soon.
      </p>
+     <section class="benable-collections" aria-labelledby="benable-heading">
+      <h2 id="benable-heading">Explore more finds on Benable</h2>
+      <p>Browse my full collections for more clever ways to hide the ugly stuff.</p>
+      <div class="benable-collections-grid">
+       <a data-benable-category="Hide the Cords" href="https://benable.com/TheEmanEditShop/hide-the-cords" target="_blank" rel="noopener noreferrer">Hide the Cords <span aria-hidden="true">↗</span></a>
+       <a data-benable-category="Disguise the Essentials" href="https://benable.com/TheEmanEditShop/disguise-the-essentials" target="_blank" rel="noopener noreferrer">Disguise the Essentials <span aria-hidden="true">↗</span></a>
+       <a data-benable-category="Hidden Storage" href="https://benable.com/TheEmanEditShop/hidden-storage" target="_blank" rel="noopener noreferrer">Hidden Storage <span aria-hidden="true">↗</span></a>
+       <a data-benable-category="Cover the Eyesores" href="https://benable.com/TheEmanEditShop/cover-the-eyesores" target="_blank" rel="noopener noreferrer">Cover the Eyesores <span aria-hidden="true">↗</span></a>
+      </div>
+   
+     </section>
     </div>
    </section>
    <style>
@@ -610,7 +632,31 @@
    </div>
   </footer>
   <script>
-   (()=>{const buttons=[...document.querySelectorAll('.shop-filters button')],cards=[...document.querySelectorAll('#finds-grid .shop-card')];function filter(v){buttons.forEach(b=>{const active=b.dataset.filter===v;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});cards.forEach(c=>c.hidden=v!=='All'&&c.dataset.category!==v);document.getElementById('empty-finds').hidden=cards.some(c=>!c.hidden);}buttons.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.filter)));function reveal(){const card=cards.find(c=>'#'+c.id===location.hash);if(card){filter('All');card.scrollIntoView();}}window.addEventListener('hashchange',reveal);reveal();})();
-  </script>
+   (()=>{
+  const buttons=[...document.querySelectorAll('.shop-filters button')];
+  const cards=[...document.querySelectorAll('#finds-grid .shop-card')];
+  const slug=v=>v.toLowerCase().replace(/ /g,'-');
+  function filter(v){
+    buttons.forEach(b=>{const active=b.dataset.filter===v;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
+    cards.forEach(c=>c.hidden=v!=='All'&&c.dataset.category!==v);
+    document.querySelectorAll('[data-benable-category]').forEach(a=>a.hidden=v!=='All'&&a.dataset.benableCategory!==v);
+    document.getElementById('empty-finds').hidden=cards.some(c=>!c.hidden);
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    filter(b.dataset.filter);
+    history.pushState(null,'', '#'+(b.dataset.filter==='All'?'shop':slug(b.dataset.filter)));
+  }));
+  function reveal(){
+    const hash=location.hash.slice(1);
+    const category=buttons.find(b=>slug(b.dataset.filter)===hash);
+    if(category){filter(category.dataset.filter);document.getElementById('shop').scrollIntoView();return;}
+    const card=cards.find(c=>c.id===hash);
+    if(card){filter('All');card.scrollIntoView();return;}
+    if(!hash||hash==='shop')filter('All');
+  }
+  window.addEventListener('hashchange',reveal);
+  reveal();
+})();
+   </script>
  </body>
 </html>
